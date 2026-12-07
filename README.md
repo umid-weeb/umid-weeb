@@ -33,27 +33,28 @@ Hi there 👋
 
 ---
 
-Hi, I'm Ibroximjon Isroilov
+## Hi, I'm Ibroximjon Isroilov
 
-ML/AI & Full-Stack Engineer building production speech AI, LLM/RAG pipelines, and backend systems in Tashkent, Uzbekistan.
+ML/AI & Full-Stack Engineer from Tashkent, Uzbekistan. I build production speech AI, LLM/RAG pipelines, and high-concurrency Python backends.
 
-🔭 Currently building & scaling dowo.uz
- (on-prem Uzbek call-center voice agent), v2v.best
- (AI video dubbing platform), and osonslayd.uz
- (CTO · multi-stage RAG & vision slide pipeline)
-🎙️ Focused on Speech AI (Whisper STT, CosyVoice2/Chatterbox TTS, LoRA), LLMs & RAG, model evaluation, and high-concurrency Python/FastAPI backends
-🎓 2nd-year Software Engineering (AI & ML) student at PDP University (full scholarship); earlier studied algorithms at 42.uz
- and Algoritm
-🛠️ Previous backend & full-stack work at TURON (Redis/BullMQ queues) and Pyzone.uz (AI problem generation & code judge)
-What I've shipped
-dowo.uz — Fully local on-prem Uzbek call-center voice agent built for strict data privacy: fine-tuned Whisper (200h Uzbek speech), Qwen LLM, and streaming CosyVoice2 / Chatterbox TTS (50h call-center audio) on 2x Tesla T4 GPUs with interruption handling.
-v2v.best — End-to-end AI video dubbing platform on AWS EC2 (FastAPI, PostgreSQL, Redis, FFmpeg HLS) combining Whisper STT, timing-aware LLM translation, and RTX 5080 CosyVoice2 TTS with resumable 20s chunks and automatic VRAM cleanup.
-osonslayd.uz — Multi-stage RAG and vision LLM pipeline for documents up to 100 pages in 7 languages; 96.6% layout accuracy across a 234-topic eval suite and 0% failed requests at 1,000 concurrent users.
-Tech Stack
-ML / AI: PyTorch, LoRA / PEFT, Whisper, CosyVoice2, Chatterbox, LLMs, RAG, Automated Evals
-Backend & Infra: Python, FastAPI, PostgreSQL, Redis, Docker, FFmpeg, AWS (EC2, S3, IAM, RDS), Linux, Git
-Reach me
-🌍 Website: https://www.ibroximjon.uz
-💼 LinkedIn: https://www.linkedin.com/in/ibroximjon-isroilov-96945536b/
-💬 Telegram: @pymuhandis
-✉️ Email: me@ibroximjon.uz
+- 🎓 **Education:** 2nd-year Software Engineering (AI & ML), PDP University (full scholarship)
+- 🎙️ **Focus:** Speech AI (Whisper, CosyVoice2, LoRA), LLMs & RAG, Model Evals, FastAPI, Docker, AWS
+- 💬 **Contact:** [Telegram (@pymuhandis)](https://t.me/pymuhandis) · [LinkedIn](https://www.linkedin.com/in/ibroximjon-isroilov-96945536b/) · [Blog](https://www.ibroximjon.uz) · me@ibroximjon.uz
+
+---
+
+### Shipped Products
+
+| Project | Role | What I built |
+| :--- | :--- | :--- |
+| **dowo.uz** | CTO | On-prem Uzbek call-center voice agent (Whisper 200h, Qwen LLM, streaming TTS 50h on 2x T4 GPUs) built for business data privacy |
+| **[v2v.best](https://v2v.best)** | Founder & Engineer | End-to-end AI video dubbing on AWS EC2 (FastAPI, PostgreSQL, Whisper, LLMs, RTX 5080 TTS, resumable 20s chunks, HLS) |
+| **[osonslayd.uz](https://osonslayd.uz)** | CTO | Multi-stage RAG & vision LLM pipeline (100p docs, 7 langs), 96.6% eval accuracy on 234 topics, 0% errors at 1,000 concurrent users |
+| **TURON / Pyzone** | Backend / Full-Stack | Redis/BullMQ order queues (failures 12% → <1%) and AI algorithm problem generator + code judge |
+
+---
+
+### Tech Stack
+
+- **AI / ML:** PyTorch, LoRA / PEFT, Whisper, CosyVoice2, Chatterbox, LLMs, RAG, Automated Evals
+- **Backend & Infra:** Python, FastAPI, PostgreSQL, Redis, Docker, FFmpeg, AWS (EC2, S3, IAM, RDS), Linux, Git
