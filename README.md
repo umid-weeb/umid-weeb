@@ -10,7 +10,7 @@
 
 ---
 
-Backend & AI engineer from Tashkent. Right now most of my time goes to [DOWO](https://dowo.uz), an Uzbek voice AI call-center: we are fine-tuning the Uzbek TTS model and preparing and labeling its data. [V2V](https://v2v.best) will use that model for Uzbek dubbing.
+Backend & AI engineer from Tashkent. Right now most of my time goes to [DOWO](https://dowo.uz), an Uzbek voice AI call-center: we are fine-tuning the Uzbek TTS model and preparing and labeling its data. [V2V](https://v2v.best) will use that model for Uzbek dubbing. As freelance work I also built SlaydTop, a Telegram bot with 75K users that makes presentations and papers for students and teachers.
 
 - Portfolio: [ibroximjon.uz](https://ibroximjon.uz) | Blog: [ibroximjon.uz/blog](https://ibroximjon.uz/blog)
 - Telegram: [@pymuhandis](https://t.me/pymuhandis)
