@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 USER = "umid-weeb"
 ROOT = Path(__file__).resolve().parent
@@ -23,7 +23,7 @@ DEFAULT_STATS = {"repos": 0, "followers": 0, "contributions": 0}
 
 # ---------- layout ----------
 COLS, ROWS = 50, 26
-CROP = (80, 0, 400, 350)  # (l, t, r, b) on the 460px avatar: head + shoulders
+CROP = (65, 0, 415, 400)  # (l, t, r, b) on the 460px avatar: head and neck
 FONT_SIZE = 13
 CW = 7.8            # advance per character (px)
 LH = 17             # line height (px)
@@ -31,9 +31,7 @@ PAD = 28
 GAP = 30
 WRAP = 58           # wrap long info values at this many chars
 FONT_STACK = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-GAMMA = 1.0
-LOCAL_RADIUS = 3.0
-DETAIL = 2.2
+MASK_BLUR = 18      # softness of the oval that fades the background out
 RAMP = " .:-=+*#%@"
 
 THEMES = {
@@ -110,17 +108,20 @@ def fetch_stats():
 
 
 # ---------- ascii art ----------
-def make_gray(img):
+def make_gray(img, background):
+    """Grayscale portrait, faded to `background` (0 or 255) outside a head-shaped oval.
+
+    Fading to the page colour keeps the busy ceiling and wall out of the art in
+    both themes: black under the dark theme, white under the light one.
+    """
     g = ImageOps.grayscale(img.convert("RGB")).crop(CROP)
-    g = ImageOps.autocontrast(g, cutoff=1).resize((COLS, ROWS), Image.LANCZOS)
-    # local contrast: keep some global tone, boost detail (eyes, brows, lips, jaw)
-    base = g.filter(ImageFilter.GaussianBlur(LOCAL_RADIUS))
-    px = [min(255, max(0, int(0.45 * a + DETAIL * (a - b) + 0.2 * 128)))
-          for a, b in zip(g.tobytes(), base.tobytes())]
-    g = Image.new("L", g.size)
-    g.putdata(px)
-    g = ImageOps.autocontrast(g, cutoff=1)
-    return g.point(lambda v: int(255 * (v / 255) ** GAMMA))
+    g = ImageOps.autocontrast(g, cutoff=2).filter(ImageFilter.UnsharpMask(2, 160, 2))
+    w, h = g.size
+    mask = Image.new("L", g.size, 0)
+    ImageDraw.Draw(mask).ellipse((w * 0.08, -h * 0.02, w * 0.92, h * 0.98), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(MASK_BLUR))
+    g = Image.composite(g, Image.new("L", g.size, background), mask)
+    return g.resize((COLS, ROWS), Image.LANCZOS)
 
 
 def art_cells(gray, flip):
@@ -300,8 +301,9 @@ def main():
     stats = fetch_stats()
     print(f"Repos: {stats['repos']} | Followers: {stats['followers']} | "
           f"Contributions (1y): {stats['contributions']}")
-    gray = make_gray(load_avatar())
-    for name in THEMES:
+    avatar = load_avatar()
+    for name, theme in THEMES.items():
+        gray = make_gray(avatar, 255 if theme["flip"] else 0)
         (ASSETS / f"neofetch-{name}.svg").write_text(
             render_svg(name, gray, stats), encoding="utf-8")
     (ROOT / "README.md").write_text(README, encoding="utf-8")
